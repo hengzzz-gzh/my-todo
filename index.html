@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="My Todo - 简洁专业的个人任务管理工具" />
+    <meta name="theme-color" content="#fdfdfd" />
+    <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>My Todo</title>
+    <style>
+      /* 首屏加载提示，应用挂载后由 main.js 移除 */
+      .boot {
+        display: flex;
+        min-height: 100dvh;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font: 500 13px/1.4 system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+          'Microsoft YaHei', sans-serif;
+        color: #71717a;
+      }
+      .boot-mark {
+        width: 1rem;
+        height: 1rem;
+        border-radius: 0.25rem;
+        background-color: #18181b;
+        animation: boot-pulse 1.2s ease-in-out infinite;
+      }
+      html.dark .boot {
+        color: #a1a1aa;
+      }
+      html.dark .boot-mark {
+        background-color: #fafafa;
+      }
+      @keyframes boot-pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-mark {
+          animation: none;
+        }
+      }
+    </style>
+    <script>
+      // 首屏前应用主题，避免闪烁
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('my-todo:theme') || 'system'
+          var dark =
+            saved === 'dark' ||
+            (saved === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) {
+            document.documentElement.classList.add('dark')
+            document
+              .querySelector('meta[name="theme-color"]')
+              .setAttribute('content', '#0b0b0d')
+          }
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="boot" class="boot" role="status">
+      <span class="boot-mark" aria-hidden="true"></span>
+      <span>正在加载…</span>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
